@@ -1,0 +1,77 @@
+{
+  "name": "openhost-tab-complete",
+  "displayName": "OpenHost Tab Complete",
+  "description": "Simple LLM-powered tab completion via a remote llama.cpp server",
+  "version": "0.1.0",
+  "publisher": "imbue-openhost",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "OpenHost Tab Complete",
+      "properties": {
+        "openhost-tab-complete.endpoint": {
+          "type": "string",
+          "default": "",
+          "description": "URL of the llama.cpp server (e.g. https://code-completion.example.com)"
+        },
+        "openhost-tab-complete.apiKeyFile": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a file containing the API key (e.g. ~/.config/llama/api_key)"
+        },
+        "openhost-tab-complete.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key (prefer apiKeyFile to avoid secrets in settings)"
+        },
+        "openhost-tab-complete.debounceMs": {
+          "type": "number",
+          "default": 500,
+          "description": "Milliseconds to wait after typing before requesting a completion"
+        },
+        "openhost-tab-complete.maxTokens": {
+          "type": "number",
+          "default": 128,
+          "description": "Maximum tokens to generate per completion"
+        },
+        "openhost-tab-complete.contextLines": {
+          "type": "number",
+          "default": 100,
+          "description": "Number of lines of context to send before and after the cursor"
+        },
+        "openhost-tab-complete.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable tab completions"
+        },
+        "openhost-tab-complete.timeoutMs": {
+          "type": "number",
+          "default": 10000,
+          "description": "Request timeout in milliseconds"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "openhost-tab-complete.toggle",
+        "title": "OpenHost Tab Complete: Toggle On/Off"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "package": "npm run compile && npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.82.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.0.0"
+  }
+}
