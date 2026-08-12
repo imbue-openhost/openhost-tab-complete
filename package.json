@@ -1,6 +1,6 @@
 {
   "name": "openhost-tab-complete",
-  "displayName": "OpenHost Tab Complete",
+  "displayName": "Cloud in a Bottle Tab Complete",
   "description": "Simple LLM-powered tab completion via a remote llama.cpp server",
   "version": "0.1.0",
   "publisher": "imbue-openhost",
@@ -13,7 +13,7 @@
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
-      "title": "OpenHost Tab Complete",
+      "title": "Cloud in a Bottle Tab Complete",
       "properties": {
         "openhost-tab-complete.endpoint": {
           "type": "string",
@@ -60,7 +60,7 @@
     "commands": [
       {
         "command": "openhost-tab-complete.toggle",
-        "title": "OpenHost Tab Complete: Toggle On/Off"
+        "title": "Cloud in a Bottle Tab Complete: Toggle On/Off"
       }
     ]
   },
